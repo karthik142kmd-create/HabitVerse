@@ -1,0 +1,34 @@
+type User @table {
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  avatarUrl: String
+}
+
+type Category @table {
+  name: String!
+  user: User!
+}
+
+type Habit @table {
+  title: String!
+  frequencyType: String!
+  description: String
+  reminderTime: Timestamp
+  goalValue: Int
+  user: User!
+  category: Category!
+}
+
+type HabitEntry @table {
+  dateCompleted: Date!
+  notes: String
+  habit: Habit!
+}
+
+type Streak @table {
+  currentStreakCount: Int!
+  longestStreakCount: Int!
+  lastUpdatedDate: Date
+  habit: Habit!
+}

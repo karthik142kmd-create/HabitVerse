@@ -1,0 +1,43 @@
+mutation CreateHabit(
+  $title: String!, 
+  $frequencyType: String!, 
+  $description: String, 
+  $categoryId: UUID!, 
+  $goalValue: Int
+) @auth(level: USER) {
+  habit_insert(data: {
+    title: $title,
+    frequencyType: $frequencyType,
+    description: $description,
+    categoryId: $categoryId,
+    goalValue: $goalValue,
+    userId_expr: "auth.uid"
+  })
+}
+
+mutation CreateHabitEntry($habitId: UUID!, $dateCompleted: Date!, $notes: String) @auth(level: USER) {
+  habitEntry_insert(data: {
+    habitId: $habitId,
+    dateCompleted: $dateCompleted,
+    notes: $notes
+  })
+}
+
+query ListUserHabits @auth(level: USER) {
+  habits(where: { userId: { eq_expr: "auth.uid" } }) {
+    id
+    title
+    frequencyType
+    category {
+      name
+    }
+  }
+}
+
+query GetHabitStreaks($habitId: UUID!) @auth(level: USER) {
+  streaks(where: { habitId: { eq: $habitId } }) {
+    currentStreakCount
+    longestStreakCount
+    lastUpdatedDate
+  }
+}
